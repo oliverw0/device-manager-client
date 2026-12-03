@@ -139,6 +139,9 @@ def collect() -> list[dict]:
                     # restarts by the restart policy: a loop shows as a climbing count
                     "restart_count": c.attrs.get("RestartCount"),
                     "ports": _ports(c.attrs),
+                    # lets the host tell a clean stop (0, or SIGTERM/SIGKILL from `docker stop`) from a crash
+                    "exit_code": None if c.status == "running" else state.get("ExitCode"),
+                    "oom_killed": state.get("OOMKilled"),
                 }
             )
         except Exception:
